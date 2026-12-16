@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minh Hưng | Hồ sơ năng lực số - Công nghệ Thông tin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1B365D;
+      --accent: #2563EB;
+      --bg-light: #F8FAFC;
+      --surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Khối 1: Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1B365D 0%, #24477A 100%);
+      color: #FFFFFF;
+      padding: 72px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .avatar-box {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-initials {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #FFFFFF;
+    }
+
+    .avatar-hint {
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      margin-top: 4px;
+      padding: 0 12px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-headline {
+      font-size: 1.15rem;
+      color: #E2E8F0;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #F1F5F9;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Sections General */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+
+    /* Khối 2: Giới thiệu & Kỹ năng */
+    .bio-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 36px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .bio-card p {
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .target-roles {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .role-tag {
+      background-color: #EFF6FF;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid #BFDBFE;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .skill-card h3 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #EFF6FF;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .skill-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Khối 3: Dự án & Minh chứng */
+    .projects-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-card h3 {
+      font-size: 1.22rem;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    .xyz-list {
+      margin: 14px 0 20px 20px;
+    }
+
+    .xyz-list li {
+      margin-bottom: 9px;
+      font-size: 0.96rem;
+    }
+
+    .project-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .evidence-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .evidence-link:hover {
+      background-color: var(--accent);
+    }
+
+    /* Khối 4: Xác thực & Liên hệ */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .info-box h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .info-row strong {
+      color: var(--primary);
+    }
+
+    .info-row a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .info-row a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: var(--primary);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        gap: 24px;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .skills-grid,
+      .verify-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">&lt;MinhHung.IT /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#gioi-thieu">Giới thiệu &amp; Kỹ năng</a></li>
+        <li><a href="#du-an">Dự án &amp; Minh chứng</a></li>
+        <li><a href="#lien-he">Xác thực &amp; Liên hệ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- KHỐI 1: MỞ ĐẦU (HERO SECTION) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="avatar-box">
+        <!-- Thay đoạn div dưới đây bằng <img src="avatar.jpg" alt="Ảnh chân dung Minh Hưng"> khi tải ảnh thật lên GitHub -->
+        <span class="avatar-initials">MH</span>
+        <span class="avatar-hint">Thay bằng ảnh chân dung (avatar.jpg)</span>
+      </div>
+      <div>
+        <span class="hero-badge">Hồ sơ năng lực số • Công nghệ Thông tin</span>
+        <h1>Minh Hưng</h1>
+        <p class="hero-headline">Sinh viên CNTT ĐH SPKT Đà Nẵng | Lập trình C &amp; Tự động hóa xử lý dữ liệu</p>
+        <div class="hero-actions">
+          <a href="mailto:26115053126121@sv.ute.udn.vn" class="btn btn-primary">✉ Liên hệ qua Email</a>
+          <a href="#du-an" class="btn btn-outline">Xem dự án &amp; Minh chứng</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 2: GIỚI THIỆU & KỸ NĂNG -->
+  <section id="gioi-thieu">
+    <div class="container">
+      <h2 class="section-title">Giới thiệu &amp; Danh mục kỹ năng</h2>
+      <p class="section-sub">Thông tin tổng quan và các nhóm năng lực thực tế gắn liền với sản phẩm học tập.</p>
+
+      <div class="bio-card">
+        <p>
+          Tôi là <strong>Minh Hưng</strong>, sinh viên ngành Công nghệ Thông tin tại <strong>Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng</strong>, định hướng ứng tuyển vị trí Thực tập sinh Lập trình C hoặc Phân tích dữ liệu. Tôi có nền tảng vững về tư duy thuật toán, lập trình cấu trúc trên Dev-C++ và tự động hóa xử lý bảng tính bằng Excel/VBA. Thông qua các đồ án môn học, tôi tập trung xây dựng chương trình chạy ổn định, kiểm soát chặt chẽ dữ liệu đầu vào và tối ưu hóa quy trình thao tác. Tôi mong muốn áp dụng kỹ năng kỹ thuật của mình để hỗ trợ đội ngũ phát triển giải quyết các bài toán thực tế tại doanh nghiệp.
+        </p>
+        <div class="target-roles">
+          <strong>Vị trí mục tiêu:</strong>
+          <span class="role-tag">Thực tập sinh Lập trình C / Phần mềm nhúng</span>
+          <span class="role-tag">Thực tập sinh Phân tích dữ liệu / Tự động hóa (Excel &amp; VBA)</span>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Kỹ năng chuyên môn</h3>
+          <ul class="skill-list">
+            <li>Lập trình cấu trúc với ngôn ngữ C</li>
+            <li>Kiểm tra &amp; xác thực dữ liệu đầu vào</li>
+            <li>Phân tích &amp; tổng hợp dữ liệu bảng tính</li>
+            <li>Ứng dụng AI tạo sinh (Prompt Engineering) vào công việc</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3>Công cụ &amp; Phần mềm</h3>
+          <ul class="skill-list">
+            <li>Dev-C++</li>
+            <li>Microsoft Excel (Hàm nâng cao, PivotTable, VBA)</li>
+            <li>GitHub Pages, Google Drive</li>
+            <li>Microsoft Word, PowerPoint</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3>Kỹ năng mềm</h3>
+          <ul class="skill-list">
+            <li>Tư duy thuật toán &amp; Giải quyết vấn đề</li>
+            <li>Kiểm thử và rà soát sai sót (QA/QC)</li>
+            <li>Làm việc nhóm</li>
+            <li>Giao tiếp tiếng Anh cơ bản</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 3: DỰ ÁN & MINH CHỨNG -->
+  <section id="du-an" class="projects-section">
+    <div class="container">
+      <h2 class="section-title">Dự án &amp; Kho minh chứng</h2>
+      <p class="section-sub">Các sản phẩm tiêu biểu được trình bày theo công thức X–Y–Z kèm liên kết minh chứng thực tế.</p>
+
+      <div class="project-list">
+        <!-- Dự án 1 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <span class="project-tag">DỰ ÁN 01 • LẬP TRÌNH C</span>
+              <h3>Ứng dụng Console Quản lý &amp; Trò chơi tương tác bằng ngôn ngữ C</h3>
+            </div>
+          </div>
+          <ul class="xyz-list">
+            <li><strong>Xây dựng</strong> hoàn chỉnh ứng dụng Console vận hành ổn định, đáp ứng đầy đủ yêu cầu đồ án môn học, thông qua việc thiết kế cấu trúc dữ liệu và lập trình thuật toán bằng ngôn ngữ C trên Dev-C++.</li>
+            <li><strong>Loại bỏ</strong> tình trạng treo chương trình khi nhập sai định dạng, giảm tỷ lệ lỗi đầu vào xuống mức 0% trong các kịch bản kiểm thử, thông qua việc cài đặt vòng lặp xác thực dữ liệu (input validation).</li>
+            <li><strong>Tối ưu hóa</strong> luồng thực thi và giao diện hiển thị dòng lệnh, giúp người dùng thao tác mượt mà trên các chức năng chính, thông qua việc tổ chức mã nguồn rõ ràng và kiểm thử từng mô-đun.</li>
+          </ul>
+          <div class="project-footer">
+            <span class="tech-stack">Công cụ: Ngôn ngữ C • Dev-C++ • Console UI</span>
+            <!-- Thay # bằng link Google Drive / GitHub chứa file .c hoặc ảnh chạy thử -->
+            <a href="#" target="_blank" rel="noopener" class="evidence-link">📂 Xem mã nguồn &amp; Minh chứng</a>
+          </div>
+        </article>
+
+        <!-- Dự án 2 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <span class="project-tag">DỰ ÁN 02 • XỬ LÝ DỮ LIỆU &amp; TỰ ĐỘNG HÓA</span>
+              <h3>Phân tích dữ liệu &amp; Tự động hóa báo cáo bằng Microsoft Excel &amp; VBA</h3>
+            </div>
+          </div>
+          <ul class="xyz-list">
+            <li><strong>Tự động hóa</strong> quy trình tổng hợp và làm sạch dữ liệu định kỳ chỉ với 1 nút bấm, đo lường qua thời gian chạy quy trình tự động so với thao tác thủ công, thông qua việc viết Macro VBA chuẩn hóa bảng tính.</li>
+            <li><strong>Xây dựng</strong> hệ thống báo cáo trực quan phục vụ theo dõi chỉ số chính xác từ bảng dữ liệu nhiều dòng, thông qua việc kết hợp hàm tra cứu nâng cao, PivotTable và biểu đồ trong Excel.</li>
+            <li><strong>Hạn chế</strong> sai sót nhập liệu thủ công, đảm bảo tính nhất quán cho toàn bộ tệp báo cáo, thông qua việc thiết lập quy tắc ràng buộc dữ liệu và tự động hóa bước xuất tệp.</li>
+          </ul>
+          <div class="project-footer">
+            <span class="tech-stack">Công cụ: Microsoft Excel • PivotTable • Macro VBA</span>
+            <!-- Thay # bằng link Google Drive chứa file .xlsm hoặc ảnh báo cáo -->
+            <a href="#" target="_blank" rel="noopener" class="evidence-link">📊 Xem tệp Excel &amp; Báo cáo</a>
+          </div>
+        </article>
+
+        <!-- Dự án 3 -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <span class="project-tag">DỰ ÁN 03 • HỒ SƠ SỐ &amp; AI TẠO SINH</span>
+              <h3>Xây dựng &amp; Xuất bản Hồ sơ năng lực số ứng dụng AI tạo sinh</h3>
+            </div>
+          </div>
+          <ul class="xyz-list">
+            <li><strong>Hoàn thiện</strong> hồ sơ năng lực trực tuyến chuẩn hóa 100% theo bố cục 4 khối chuyên nghiệp trên GitHub Pages, đáp ứng đầy đủ tiêu chí đánh giá học phần, thông qua việc xây dựng dữ liệu gốc Master Data và lập trình giao diện HTML/CSS.</li>
+            <li><strong>Tối ưu hóa</strong> mức độ phù hợp của hồ sơ với vị trí thực tập CNTT, lồng ghép tự nhiên 6 từ khóa chuyên môn từ JD thực tế, thông qua kỹ thuật Context-First Prompting và đối chiếu từ khóa.</li>
+            <li><strong>Đảm bảo</strong> tính xác thực tuyệt đối cho toàn bộ nội dung hồ sơ, loại bỏ 100% thông tin suy diễn, thông qua quy trình hậu kiểm thủ công và gắn kèm kho minh chứng trên Google Drive.</li>
+          </ul>
+          <div class="project-footer">
+            <span class="tech-stack">Công cụ: HTML5/CSS3 • GitHub Pages • Gemini AI • Google Drive</span>
+            <!-- Thay # bằng link Google Drive chứa file Master Data .docx -->
+            <a href="#" target="_blank" rel="noopener" class="evidence-link">📄 Xem tài liệu Master Data</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 4: XÁC THỰC & LIÊN HỆ -->
+  <section id="lien-he">
+    <div class="container">
+      <h2 class="section-title">Xác thực học tập &amp; Thông tin liên hệ</h2>
+      <p class="section-sub">Thông tin đào tạo chính quy và các kênh kết nối trực tiếp.</p>
+
+      <div class="verify-grid">
+        <div class="info-box">
+          <h3>Thông tin đào tạo &amp; Xác thực</h3>
+          <div class="info-row"><strong>Họ và tên:</strong> Minh Hưng</div>
+          <div class="info-row"><strong>Chuyên ngành:</strong> Công nghệ Thông tin</div>
+          <div class="info-row"><strong>Đơn vị đào tạo:</strong> Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng</div>
+          <div class="info-row"><strong>Chứng chỉ / Thành tích:</strong> Đang cập nhật minh chứng học phần</div>
+        </div>
+
+        <div class="info-box">
+          <h3>Kết nối &amp; Kho lưu trữ</h3>
+          <div class="info-row">
+            <strong>Email sinh viên:</strong>
+            <a href="mailto:26115053126121@sv.ute.udn.vn">26115053126121@sv.ute.udn.vn</a>
+          </div>
+          <div class="info-row">
+            <strong>Kho minh chứng Google Drive:</strong>
+            <!-- Thay # bằng link thư mục Google Drive đã bật Anyone with the link can view -->
+            <a href="#" target="_blank" rel="noopener">Mở thư mục Google Drive Portfolio</a>
+          </div>
+          <div class="info-row">
+            <strong>Mã nguồn GitHub:</strong>
+            <!-- Thay # bằng link tài khoản GitHub của bạn -->
+            <a href="https://github.com" target="_blank" rel="noopener">github.com (Cập nhật username của bạn)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Minh Hưng • Sinh viên ngành Công nghệ Thông tin – Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
